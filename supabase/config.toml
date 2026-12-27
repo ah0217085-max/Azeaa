@@ -1,0 +1,13 @@
+project_id = "modex"
+
+[functions.generate-tech-pack]
+verify_jwt = true
+
+[functions.orders-reserve]
+verify_jwt = false
+
+[functions.certificates]
+verify_jwt = false
+
+[functions.admin-orders]
+verify_jwt = true

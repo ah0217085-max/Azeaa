@@ -1,0 +1,21 @@
+{
+  "projectId": "73975198",
+  "functions": {
+    "admin-orders": {
+      "hasChanged": false,
+      "hash": "afad002360e0a631a0ec167a3dd82215adc898824e02b113e5c1c6caa69297c8"
+    },
+    "certificates": {
+      "hasChanged": false,
+      "hash": "6241cb6b23858b4d40e187f6831a0b7e2403b1eedcbdddf36a068d108728fb8d"
+    },
+    "generate-tech-pack": {
+      "hasChanged": false,
+      "hash": "0bdd0fa70aaeae716976039b8734c6543d569575c4253957f6becfc5dee017ff"
+    },
+    "orders-reserve": {
+      "hasChanged": false,
+      "hash": "8e9b64aeaba51b4850e6e79fddd2ca06e8ad88986c2caa9beb80b0c70c37025d"
+    }
+  }
+}
