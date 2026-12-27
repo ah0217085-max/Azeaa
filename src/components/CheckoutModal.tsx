@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Building2, Globe2, FileText, MessageCircle, Landmark, Smartphone, CheckCircle2, X } from 'lucide-react';
+import { Building2, Globe2, FileText, MessageCircle, Landmark, Smartphone, CheckCircle2, X, User } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { PAYMENT_METHODS, formatUsd, paymentLabel } from '@/lib/i18n';
 import { modexApi, type DesignWithPack, type PaymentMethod, type ReservationResult } from '@/services/modexApi';
@@ -15,9 +15,31 @@ const METHOD_ICONS: Record<PaymentMethod, typeof Landmark> = {
   sham_cash: Smartphone,
 };
 
+function formatReservationError(err: unknown, lang: 'ar' | 'en'): string {
+  const raw = err instanceof Error ? err.message : 'Unexpected error';
+  const lower = raw.toLowerCase();
+  if (
+    lower.includes('no longer available') ||
+    lower.includes('already reserved') ||
+    lower.includes('uq_reservations_active_design') ||
+    lower.includes('duplicate key')
+  ) {
+    return lang === 'ar'
+      ? 'تم حجز هذا التصميم الحصري مسبقًا أو أنه قيد التحقق حاليًا. حدّث المعرض لاختيار قطعة أخرى.'
+      : 'This exclusive design was just reserved or is currently pending verification. Refresh the showroom to pick another piece.';
+  }
+  if (lower.includes('not published') || lower.includes('not found')) {
+    return lang === 'ar'
+      ? 'هذا التصميم لم يعد منشورًا أو متاحًا للحجز.'
+      : 'This design is no longer published or available for reservation.';
+  }
+  return raw;
+}
+
 export function CheckoutModal({ design, onClose }: Props) {
   const { lang, t } = useApp();
   const [companyName, setCompanyName] = useState('');
+  const [contactName, setContactName] = useState('');
   const [countryCity, setCountryCity] = useState('');
   const [commercialRegistration, setCommercialRegistration] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
@@ -39,6 +61,7 @@ export function CheckoutModal({ design, onClose }: Props) {
       const res = await modexApi.reserveOrder({
         designId: design.id,
         companyName,
+        contactName: contactName.trim() || undefined,
         countryCity,
         commercialRegistration,
         whatsappNumber: whatsapp,
@@ -46,7 +69,7 @@ export function CheckoutModal({ design, onClose }: Props) {
       });
       setResult(res);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Unexpected error');
+      setError(formatReservationError(e, lang));
     } finally {
       setSubmitting(false);
     }
@@ -101,6 +124,15 @@ export function CheckoutModal({ design, onClose }: Props) {
                 </div>
               </label>
               <label className="block">
+                <span className="text-[11px] uppercase tracking-[0.12em] text-slate mb-1.5 block">
+                  {lang === 'ar' ? 'اسم جهة الاتصال (اختياري)' : 'Contact Name (optional)'}
+                </span>
+                <div className="relative">
+                  <User className="absolute top-1/2 -translate-y-1/2 start-3 w-4 h-4 text-slate/60 pointer-events-none" strokeWidth={1.5} />
+                  <input value={contactName} onChange={(e) => setContactName(e.target.value)} className={`${inputCls} ps-10`} placeholder={lang === 'ar' ? 'اسم المسؤول' : 'Authorized contact'} />
+                </div>
+              </label>
+              <label className="block">
                 <span className="text-[11px] uppercase tracking-[0.12em] text-slate mb-1.5 block">{t('countryCity')} *</span>
                 <div className="relative">
                   <Globe2 className="absolute top-1/2 -translate-y-1/2 start-3 w-4 h-4 text-slate/60 pointer-events-none" strokeWidth={1.5} />
@@ -114,7 +146,7 @@ export function CheckoutModal({ design, onClose }: Props) {
                   <input value={commercialRegistration} onChange={(e) => setCommercialRegistration(e.target.value)} className={`${inputCls} ps-10`} dir="ltr" />
                 </div>
               </label>
-              <label className="block">
+              <label className="block sm:col-span-2">
                 <span className="text-[11px] uppercase tracking-[0.12em] text-slate mb-1.5 block">{t('whatsapp')} *</span>
                 <div className="relative">
                   <MessageCircle className="absolute top-1/2 -translate-y-1/2 start-3 w-4 h-4 text-slate/60 pointer-events-none" strokeWidth={1.5} />
@@ -147,7 +179,7 @@ export function CheckoutModal({ design, onClose }: Props) {
             </div>
 
             {error && (
-              <p className="mt-4 text-xs text-amber bg-amber-soft rounded-sm px-4 py-3">{error}</p>
+              <p className="mt-4 text-xs text-amber bg-amber-soft rounded-sm px-4 py-3" role="alert">{error}</p>
             )}
 
             <div className="mt-6 flex gap-3">

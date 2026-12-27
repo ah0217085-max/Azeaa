@@ -38,20 +38,18 @@ function Shell() {
   useEffect(() => {
     if (!configOk) return;
     let mounted = true;
-    modexApi
-      .isAdminUser()
-      .then((v) => {
-        if (mounted) setIsAdmin(v);
-      })
-      .catch(() => {});
-    const unsub = modexApi.onAuthStateChange(() => {
+    const refresh = () => {
       modexApi
         .isAdminUser()
         .then((v) => {
           if (mounted) setIsAdmin(v);
         })
-        .catch(() => {});
-    });
+        .catch(() => {
+          if (mounted) setIsAdmin(false);
+        });
+    };
+    refresh();
+    const unsub = modexApi.onAuthStateChange(refresh);
     return () => {
       mounted = false;
       unsub();
@@ -109,7 +107,11 @@ function Shell() {
               <Languages className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.5} />
               {t('langToggle')}
             </button>
-            <AuthStatusBadge isAdmin={isAdmin} onSignOut={() => setIsAdmin(false)} />
+            <AuthStatusBadge
+              isAdmin={isAdmin}
+              onSignOut={() => setIsAdmin(false)}
+              onOpenStudio={() => nav({ name: 'workspace', workspace: 'studio' })}
+            />
           </div>
         </div>
       </header>

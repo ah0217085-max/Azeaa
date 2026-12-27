@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Lock, LogIn, LogOut, ShieldCheck } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { modexApi } from '@/services/modexApi';
@@ -45,6 +45,7 @@ export function StudioGate({ onAuthed }: Props) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               dir="ltr"
+              autoComplete="email"
               className="w-full rounded-sm border border-hairline bg-stone/60 px-4 py-3 text-sm focus:outline-none focus:border-champagne transition-colors duration-300"
             />
           </label>
@@ -56,6 +57,7 @@ export function StudioGate({ onAuthed }: Props) {
               onChange={(e) => setPassword(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && void submit()}
               dir="ltr"
+              autoComplete="current-password"
               className="w-full rounded-sm border border-hairline bg-stone/60 px-4 py-3 text-sm focus:outline-none focus:border-champagne transition-colors duration-300"
             />
           </label>
@@ -86,10 +88,18 @@ export function StudioGate({ onAuthed }: Props) {
 }
 
 function lang_note(): string {
-  return 'Supabase Auth · admin role via app_metadata';
+  return 'Supabase Auth · admin role via app_metadata / admin_users';
 }
 
-export function AuthStatusBadge({ isAdmin, onSignOut }: { isAdmin: boolean; onSignOut: () => void }) {
+export function AuthStatusBadge({
+  isAdmin,
+  onSignOut,
+  onOpenStudio,
+}: {
+  isAdmin: boolean;
+  onSignOut: () => void;
+  onOpenStudio?: () => void;
+}) {
   const { t } = useApp();
   const [busy, setBusy] = useState(false);
 
@@ -105,21 +115,30 @@ export function AuthStatusBadge({ isAdmin, onSignOut }: { isAdmin: boolean; onSi
 
   if (!isAdmin) {
     return (
-      <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] text-slate border border-hairline rounded-full px-3 py-1.5">
-        <Lock className="w-3 h-3" strokeWidth={1.5} />
-        {t('signIn')}
-      </span>
+      <button
+        type="button"
+        onClick={() => {
+          if (onOpenStudio) onOpenStudio();
+          else window.location.hash = '/studio';
+        }}
+        aria-label={t('adminSignIn')}
+        className="inline-flex items-center gap-1.5 text-[11px] text-[#F7F5F0]/80 border border-white/15 rounded-full px-3 py-1.5 hover:text-[#F7F5F0] hover:border-[#D4AF37]/60 focus:outline-none focus:ring-1 focus:ring-[#D4AF37] transition-colors duration-300 whitespace-nowrap"
+      >
+        <Lock className="w-3 h-3 text-[#D4AF37]" strokeWidth={1.5} />
+        <span className="hidden md:inline">{t('signIn')}</span>
+      </button>
     );
   }
 
   return (
     <button
+      type="button"
       onClick={() => void handleSignOut()}
       disabled={busy}
-      className="inline-flex items-center gap-1.5 text-[11px] text-forest border border-hairline rounded-full px-3 py-1.5 hover:bg-forest-soft transition-colors duration-300"
+      className="inline-flex items-center gap-1.5 text-[11px] text-[#F3E2A2] border border-[#D4AF37]/40 rounded-full px-3 py-1.5 hover:bg-white/10 focus:outline-none focus:ring-1 focus:ring-[#D4AF37] transition-colors duration-300 whitespace-nowrap"
     >
       <LogOut className="w-3 h-3" strokeWidth={1.5} />
-      {t('signOut')}
+      {busy ? '…' : t('signOut')}
     </button>
   );
 }

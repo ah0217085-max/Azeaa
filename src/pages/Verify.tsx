@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck, ShieldX, ArrowLeft } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useApp } from '@/context/AppContext';
 import { modexApi, type CertificateLookup } from '@/services/modexApi';
 import { ErrorState, LoadingState, StatusPill } from '@/components/StateViews';
@@ -106,9 +107,15 @@ export function VerifyView({ sku, onBack }: Props) {
   );
 }
 
+function buildVerifyUrl(sku: string): string {
+  const origin = window.location.origin;
+  const safeOrigin = /^https?:\/\//i.test(origin) ? origin : 'https://modex.invalid';
+  return `${safeOrigin}/#/verify/${encodeURIComponent(sku)}`;
+}
+
 export function PrintTechPackView({ design }: { design: import('@/services/modexApi').DesignWithPack }) {
   const { lang } = useApp();
-  const verifyUrl = `${window.location.origin}/#/verify/${design.sku}`;
+  const verifyUrl = buildVerifyUrl(design.sku);
 
   return (
     <div className="print-area bg-ivory text-obsidian max-w-[210mm] mx-auto p-8">
@@ -223,11 +230,9 @@ export function PrintTechPackView({ design }: { design: import('@/services/modex
           </p>
           <p className="text-slate">{formatUsd(design.price_usd)} — 100% Exclusive Rights Transfer</p>
         </div>
-        <img
-          src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(verifyUrl)}`}
-          alt="Verification QR"
-          className="w-24 h-24"
-        />
+        <div className="shrink-0 p-1 bg-white border border-hairline">
+          <QRCodeSVG value={verifyUrl} size={96} level="M" />
+        </div>
       </footer>
     </div>
   );
