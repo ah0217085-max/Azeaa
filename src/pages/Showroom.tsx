@@ -6,6 +6,7 @@ import { CATEGORIES, SEASONS, STATUS_ORDER, categoryLabel, seasonLabel, statusLa
 import { DesignCard } from '@/components/DesignCard';
 import { DesignModal } from '@/components/DesignModal';
 import { CheckoutModal } from '@/components/CheckoutModal';
+import { Hero } from '@/components/Hero';
 import { CardSkeleton, EmptyState, ErrorState, LoadingState } from '@/components/StateViews';
 
 type CatFilter = Category | 'all';
@@ -65,21 +66,7 @@ export function Showroom() {
 
   return (
     <div>
-      {/* Hero */}
-      <header className="border-b border-hairline bg-ivory">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-20">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-champagne mb-4 font-heading font-semibold">
-            MODEX · B2B
-          </p>
-          <h1 className="font-heading text-3xl md:text-5xl font-semibold text-obsidian tracking-tight leading-[1.2] max-w-3xl">
-            {t('heroTitle')}
-          </h1>
-          <p className="mt-5 text-sm md:text-base text-slate leading-relaxed max-w-2xl">
-            {t('heroBody')}
-          </p>
-          <div className="mt-8 h-px w-full bg-gradient-to-r from-champagne via-hairline to-transparent" />
-        </div>
-      </header>
+      <Hero />
 
       {/* Filter toolbar */}
       <div className="sticky top-16 z-30 backdrop-blur-md bg-[#F9F8F6]/85 border-b border-hairline">

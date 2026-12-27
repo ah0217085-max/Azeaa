@@ -19,7 +19,7 @@ export const PAYMENT_METHODS: PaymentMethod[] = ['wire_transfer', 'whatsapp_rese
 
 const dict = {
   brandSubtitle: { ar: 'بي إتبي للتصميم وحِزَ الإنتاج', en: 'B2B DESIGN & TECH PACK' },
-  workspaceShowroom: { ar: 'معرض الشركات', en: 'Brand Showroom' },
+  workspaceShowroom: { ar: 'المعرض', en: 'Showroom' },
   workspaceStudio: { ar: 'استوديو التصميم', en: 'AI Design Studio' },
   langToggle: { ar: 'EN', en: 'العربية' },
   signIn: { ar: 'تسجيل الدخول', en: 'Sign In' },
@@ -38,15 +38,10 @@ const dict = {
   },
   loading: { ar: 'جارٍ التحميل…', en: 'Loading…' },
   retry: { ar: 'إعادة المحاولة', en: 'Retry' },
-  emptyCatalogTitle: { ar: 'الكتالوج فارغ حاليًا', en: 'The Catalog Is Empty' },
+  emptyCatalogTitle: { ar: 'المعرض في انتظار المجموعة الأولى', en: 'The Catalog Awaits Its First Collection' },
   emptyCatalogBody: {
-    ar: 'لم يتم نشر أي تصاميم بعد. يمكن للإدارة نشر التصاميم من استوديو التصميم.',
-    en: 'No designs have been published yet. An admin can publish designs from the AI Design Studio.',
-  },
-  heroTitle: { ar: 'نقل ملكية حصرية 100٪ لتصاميم الأزياء والحقائب الفاخرة', en: '100% Exclusive Rights Transfer for Fashion & Luxury Bag Designs' },
-  heroBody: {
-    ar: 'منصة بيت فيسبوك للأزياء المتواضعة والحقائب الفاخرة — كل تصميم يُباع مع حزمة إنتاج كاملة ونقل حقوق حصري نهائي لشركة واحدة فقط.',
-    en: 'A curated B2B marketplace for modestwear and luxury bags — every design ships with a full production tech pack and a final, exclusive rights transfer to a single company.',
+    ar: 'لم تُنشر التصاميم بعد. تُدار المجموعات من استوديو التصميم حصريًا.',
+    en: 'No designs have been published yet. Collections are curated exclusively from the Design Studio.',
   },
   all: { ar: 'الكل', en: 'All' },
   season: { ar: 'الموسم', en: 'Season' },
@@ -80,8 +75,8 @@ const dict = {
   orderConfirmed: { ar: 'تم استلام طلبك', en: 'Order Received' },
   orderRef: { ar: 'مرجع الطلب', en: 'Order Reference' },
   orderPendingBody: {
-    ar: 'طلبك قيد التحقق من قبل فريق MODEX. سنتواصل عبر واتساب الأعمال خلال 24 ساعة عمل.',
-    en: 'Your reservation is pending verification by the MODEX team. We will reach out on your WhatsApp business number within 24 business hours.',
+    ar: 'طلبك قيد المراجعة. سيتواصل معك فريقنا عبر واتساب خلال يوم عمل واحد.',
+    en: 'Your reservation is under review. Our team will contact you on WhatsApp within one business day.',
   },
   close: { ar: 'إغلاق', en: 'Close' },
   cancel: { ar: 'إلغاء', en: 'Cancel' },
@@ -120,7 +115,7 @@ const dict = {
   notFound: { ar: 'لم يتم العثور على تصميم بهذا الرمز', en: 'No design found with this SKU' },
   backToCatalog: { ar: 'العودة إلى المعرض', en: 'Back to Catalog' },
   aiDraftNotice: {
-    ar: 'المسودات المولدة آليًا تتطلب مراجعة نموذجي قبل أي قطع إنتاج.',
+    ar: 'المسودة الأولية تُراجعها آلية الطلعة قبل اعتماد القص والإنتاج.',
     en: 'AI-generated drafts require pattern maker review before mass cutting.',
   },
   ordersQueue: { ar: 'طلبات قيد التحقق', en: 'Reservation Queue' },
@@ -148,10 +143,10 @@ export function t(key: DictKey, lang: Lang): string {
 
 export function categoryLabel(cat: Category, lang: Lang): string {
   const labels: Record<Category, { ar: string; en: string }> = {
-    'modest-abayas': { ar: 'أزياء محتشمة وعبايات', en: 'Modest & Abayas' },
+    'modest-abayas': { ar: 'عبايات وأزياء محتشمة', en: 'Modest & Abayas' },
     outerwear: { ar: 'معاطف', en: 'Outerwear' },
     streetwear: { ar: 'ملابس شارع', en: 'Streetwear' },
-    eveningwear: { ar: 'أزياء سواريه', en: 'Eveningwear' },
+    eveningwear: { ar: 'سهرة', en: 'Eveningwear' },
     activewear: { ar: 'ملابس رياضية', en: 'Activewear' },
     'bags-leather': { ar: 'حقائب وجلود', en: 'Bags & Leather Goods' },
   };

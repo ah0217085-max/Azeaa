@@ -7,6 +7,8 @@ import { Studio } from '@/pages/Studio';
 import { VerifyView } from '@/pages/Verify';
 import { BackendBanner } from '@/components/StateViews';
 import { AuthStatusBadge } from '@/components/StudioGate';
+import { MonogramMark } from '@/components/MonogramEmblem';
+import { Hero } from '@/components/Hero';
 import { t as tr } from '@/lib/i18n';
 
 type Workspace = 'showroom' | 'studio';
@@ -64,60 +66,60 @@ function Shell() {
   };
 
   const workspace = route.name === 'verify' ? 'showroom' : route.workspace;
-  const wsBtn = (id: Workspace, label: string, icon: React.ReactNode, gated: boolean) => (
+  const wsBtn = (id: Workspace, label: string, icon: React.ReactNode) => (
     <button
       onClick={() => nav({ name: 'workspace', workspace: id })}
-      className={`inline-flex items-center gap-2 px-4 py-1.5 text-[11px] tracking-[0.08em] rounded-full transition-colors duration-300 ${
-        workspace === id ? 'bg-obsidian text-alabaster' : 'text-slate hover:text-obsidian'
+      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] tracking-[0.06em] rounded-full whitespace-nowrap transition-colors duration-300 ${
+        workspace === id ? 'bg-[#D4AF37] text-[#0B0B0C] font-semibold' : 'text-[#F7F5F0]/70 hover:text-[#F7F5F0]'
       }`}
     >
       {icon}
       {label}
-      {gated && workspace !== id && <span className="w-1.5 h-1.5 rounded-full bg-champagne" aria-hidden />}
     </button>
   );
 
   return (
-    <div className="min-h-screen bg-alabaster text-obsidian">
-      <header className="sticky top-0 z-40 h-16 border-b border-hairline backdrop-blur-md bg-[#F9F8F6]/85">
-        <div className="max-w-7xl mx-auto h-full px-4 md:px-8 flex items-center justify-between gap-4">
+    <div className="min-h-screen bg-alabaster text-charcoal">
+      <header className="sticky top-0 z-40 h-14 md:h-16 border-b border-[#26261f] backdrop-blur-md bg-[#0B0B0C]/90">
+        <div className="max-w-7xl mx-auto h-full px-3 md:px-8 flex items-center justify-between gap-2 md:gap-4">
           <button
-            onClick={() => nav({ name: 'workspace', workspace: 'showroom' })}
-            className="flex flex-col items-start leading-none"
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              nav({ name: 'workspace', workspace: 'showroom' });
+            }}
+            className="flex items-center gap-2.5 shrink-0"
+            aria-label="MODEX — back to top"
           >
-            <span className="font-serif text-xl font-bold tracking-[0.25em] flex items-center gap-1">
+            <MonogramMark size={26} />
+            <span className="hidden sm:block font-serif text-base font-semibold tracking-[0.3em] text-[#F7F5F0]" dir="ltr">
               MODEX
-              <span className="w-1.5 h-1.5 rounded-full bg-champagne inline-block" aria-hidden />
             </span>
-            <span className="text-[8px] tracking-[0.28em] uppercase text-slate mt-1">{t('brandSubtitle')}</span>
           </button>
 
-          <nav className="hidden md:flex items-center gap-1 border border-hairline rounded-full bg-ivory p-1">
-            {wsBtn('showroom', tr('workspaceShowroom', lang), <Store className="w-3.5 h-3.5" strokeWidth={1.5} />, false)}
-            {wsBtn('studio', tr('workspaceStudio', lang), <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />, true)}
+          <nav className="flex items-center gap-0.5 md:gap-1 rounded-full bg-white/5 border border-white/10 p-1 overflow-hidden">
+            {wsBtn('showroom', tr('workspaceShowroom', lang), <Store className="w-3.5 h-3.5" strokeWidth={1.5} />)}
+            {wsBtn('studio', tr('workspaceStudio', lang), <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />)}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3 shrink-0">
             <button
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="inline-flex items-center gap-1.5 border border-hairline rounded-full px-3 py-1.5 text-[11px] tracking-wide hover:border-slate transition-colors duration-300"
+              className="inline-flex items-center gap-1 border border-white/15 rounded-full px-2.5 md:px-3 py-1.5 text-[11px] tracking-wide text-[#F7F5F0]/85 hover:text-[#F7F5F0] hover:border-[#D4AF37]/60 transition-colors duration-300 whitespace-nowrap"
             >
-              <Languages className="w-3.5 h-3.5 text-champagne" strokeWidth={1.5} />
+              <Languages className="w-3.5 h-3.5 text-[#D4AF37]" strokeWidth={1.5} />
               {t('langToggle')}
             </button>
             <AuthStatusBadge isAdmin={isAdmin} onSignOut={() => setIsAdmin(false)} />
           </div>
         </div>
-
-        <nav className="md:hidden absolute top-16 inset-x-0 border-b border-hairline backdrop-blur-md bg-[#F9F8F6]/90 flex items-center justify-center gap-1 p-1">
-          {wsBtn('showroom', tr('workspaceShowroom', lang), <Store className="w-3.5 h-3.5" strokeWidth={1.5} />, false)}
-          {wsBtn('studio', tr('workspaceStudio', lang), <Sparkles className="w-3.5 h-3.5" strokeWidth={1.5} />, true)}
-        </nav>
       </header>
 
-      <div className="md:pt-0 pt-16">
+      <div>
         {!configOk ? (
-          <BackendBanner />
+          <>
+            <Hero />
+            <BackendBanner />
+          </>
         ) : route.name === 'verify' ? (
           <VerifyView sku={route.sku} onBack={() => nav({ name: 'workspace', workspace: 'showroom' })} />
         ) : workspace === 'studio' ? (
